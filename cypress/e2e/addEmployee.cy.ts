@@ -15,17 +15,16 @@ describe('login Functionality', () => {
 
         addEmployeeAction.choosePIMoption()
         addEmployeeAction.chooseAddEmployeeOption()
-        addEmployeeAction.typesFirstNameInFirstNameInputFeild("BAHAA")
-        addEmployeeAction.typesMiddleNameInMiddletNameInputFeild("HAITHAM")
-        addEmployeeAction.typesLastNameInLastNameInputFeild("HUSSEIN")
-        addEmployeeAction.typesEmployeeIdInEmployeeIdInputFeild("122202558")
+        addEmployeeAction.typesFirstName("BAHAA")
+        addEmployeeAction.typesMiddleName("HAITHAM")
+        addEmployeeAction.typesLastName("HUSSEIN")
+        addEmployeeAction.typesEmployeeId("122202558")
         addEmployeeAction.clickOnCreateLoginDetailsButton()
-        addEmployeeAction.typesUsernameInUsernameInputFeild("bhahuss12")
-        addEmployeeAction.typesPasswordInPasswordInputFeild("bha@123OO")
-        addEmployeeAction.typesConfirmPasswordInConfirmPasswordInputFeild("bha@123OO")
+        addEmployeeAction.typesUsername("bhahuss12")
+        addEmployeeAction.typesPassword("bha@123OO")
+        addEmployeeAction.typesConfirmPassword("bha@123OO")
         addEmployeeAction.clicksOnSaveButton()
-
-        
+     
     });
     
 });

@@ -1,45 +1,45 @@
 class addEmployeeActions {
 
-    choosePIMoption(){
+    choosePIMoption() {
         cy.get(".oxd-main-menu-item-wrapper").eq(1).click()
     }
-    chooseAddEmployeeOption(){
+    chooseAddEmployeeOption() {
         cy.get(".oxd-topbar-body-nav-tab").eq(2).click()
     }
 
-    typesFirstNameInFirstNameInputFeild(firstName){
-        cy.get(".oxd-input-group.oxd-input-field-bottom-space").eq(1).type(firstName)
-        
+   
+    typesFirstName(firstName: string) {
+        cy.get(".orangehrm-firstname").type(firstName)
+
     }
-    typesMiddleNameInMiddletNameInputFeild(middleName){
-        cy.get(".oxd-input-group.oxd-input-field-bottom-space").eq(2).type(middleName)
-        
+    typesMiddleName(middleName: string) {
+        cy.get(".orangehrm-middlename").type(middleName)
+
     }
-    typesLastNameInLastNameInputFeild(lastName){
-        cy.get(".oxd-input-group.oxd-input-field-bottom-space").eq(3).type(lastName)
-        
+    typesLastName(lastName: string) {
+        cy.get(".orangehrm-lastname").type(lastName)
+
     }
-    typesEmployeeIdInEmployeeIdInputFeild(id){
-        cy.get(".oxd-input-group.oxd-input-field-bottom-space").eq(4).clear().type(id)
+    typesEmployeeId(id: string) {
+        cy.contains("Employee Id").parent().next().find("input").clear().type(id);
     }
 
-    clickOnCreateLoginDetailsButton(){
+    clickOnCreateLoginDetailsButton() {
         cy.get(".oxd-switch-input").click()
     }
 
-     typesUsernameInUsernameInputFeild(userName){
-       cy.get(".oxd-input.oxd-input--active").eq(5).type(userName)
-        
+    typesUsername(username : string) {
+        cy.contains("Username").parent().next().find("input").clear().type(username);
     }
-     typesPasswordInPasswordInputFeild(password){
-        cy.get(".oxd-input-group.oxd-input-field-bottom-space").eq(8).type(password)
-        
+    typesPassword(password: string) {
+        cy.contains("Password").parent().next().find("input").clear().type(password);
+
     }
-     typesConfirmPasswordInConfirmPasswordInputFeild(confirmPassword){
-       cy.get(".oxd-input-group.oxd-input-field-bottom-space").eq(9).type(confirmPassword)
+    typesConfirmPassword(password: string) {
+        cy.contains("Confirm Password").parent().next().find("input").clear().type(password);
     }
 
-    clicksOnSaveButton(){
+    clicksOnSaveButton() {
         cy.get(".oxd-button").last().click()
     }
 }
