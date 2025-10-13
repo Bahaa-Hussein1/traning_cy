@@ -2,12 +2,12 @@
 
 import addEmployeeActions from "../../POM/Actions.cy";
 
-const addEmployeeAction =new addEmployeeActions();
+const addEmployeeAction = new addEmployeeActions();
 
 
 describe('login Functionality', () => {
 
-    before(()=>{
+    before(() => {
         cy.loginToOrangeHRM()
     })
 
@@ -15,16 +15,10 @@ describe('login Functionality', () => {
 
         addEmployeeAction.choosePIMoption()
         addEmployeeAction.chooseAddEmployeeOption()
-        addEmployeeAction.typesFirstName("BAHAA")
-        addEmployeeAction.typesMiddleName("HAITHAM")
-        addEmployeeAction.typesLastName("HUSSEIN")
-        addEmployeeAction.typesEmployeeId("122202558")
-        addEmployeeAction.clickOnCreateLoginDetailsButton()
-        addEmployeeAction.typesUsername("bhahuss12")
-        addEmployeeAction.typesPassword("bha@123OO")
-        addEmployeeAction.typesConfirmPassword("bha@123OO")
+        addEmployeeAction.fillEmployeeInfo()
         addEmployeeAction.clicksOnSaveButton()
-     
+
+
     });
-    
+
 });
