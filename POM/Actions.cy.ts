@@ -7,16 +7,16 @@ class addEmployeeActions {
         cy.get(".oxd-topbar-body-nav-tab").eq(2).click()
     }
 
-    typesFirstNameInFirstNameInputFeild(firstName){
-        cy.get(".oxd-input-group.oxd-input-field-bottom-space").eq(1).type(firstName)
+    typeFirstName(firstName: string){
+        cy.get(".orangehrm-firstname").eq(1).type(firstName)
         
     }
-    typesMiddleNameInMiddletNameInputFeild(middleName){
-        cy.get(".oxd-input-group.oxd-input-field-bottom-space").eq(2).type(middleName)
+    typesMiddleName(middleName: string){
+        cy.get(".orangehrm-middlename").eq(2).type(middleName)
         
     }
-    typesLastNameInLastNameInputFeild(lastName){
-        cy.get(".oxd-input-group.oxd-input-field-bottom-space").eq(3).type(lastName)
+    typesLastName(lastName: string){
+        cy.get(".orangehrm-lastname").eq(3).type(lastName)
         
     }
     typesEmployeeIdInEmployeeIdInputFeild(id){
