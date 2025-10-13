@@ -6,8 +6,18 @@ class addEmployeeActions {
     chooseAddEmployeeOption() {
         cy.get(".oxd-topbar-body-nav-tab").eq(2).click()
     }
+    fillEmployeeInfo(){
+        this.typesFirstName("BAHAA")
+        this.typesMiddleName("HAITHAM")
+        this.typesLastName("HUSSEIN")
+        this.typesEmployeeId("122202558")
+        this.clickOnCreateLoginDetailsButton()
+        this.typesUsername("bhahuss12")
+        this.typesPassword("bha@123OO")
+        this.typesConfirmPassword("bha@123OO")
 
-   
+    }
+
     typesFirstName(firstName: string) {
         cy.get(".orangehrm-firstname").type(firstName)
 
