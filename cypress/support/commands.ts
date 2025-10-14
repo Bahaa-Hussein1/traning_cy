@@ -44,7 +44,6 @@ Cypress.Commands.add("loginToOrangeHRM", () => {
     cy.wait(1000);
     cy.get("[type=password]").type(user.password);
   });
-
   cy.get(".oxd-button").click();
 });
 
