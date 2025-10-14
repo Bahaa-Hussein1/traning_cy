@@ -1,4 +1,2 @@
-class addEmployeeAssertions {
-
-}
+class addEmployeeAssertions {}
 export default addEmployeeAssertions;
