@@ -1,10 +1,20 @@
 class addEmployeeActions {
+  private LOCATORS = {
+    menuItem: "span.oxd-main-menu-item--name",
+    topbarNavTab: ".oxd-topbar-body-nav-tab",
+    firstName: ".orangehrm-firstname",
+    middleName: ".orangehrm-middlename",
+    lastName: ".orangehrm-lastname",
+    loginCheckbox: ".oxd-switch-input",
+    saveButton: ".oxd-button",
+  };
+
   choosePIMoption() {
-    cy.get("span.oxd-main-menu-item--name").contains("PIM").click();
+    cy.get(this.LOCATORS.menuItem).contains("PIM").click();
   }
 
   chooseAddEmployeeOption() {
-    cy.get(".oxd-topbar-body-nav-tab").eq(2).click();
+    cy.get(this.LOCATORS.topbarNavTab).eq(2).click();
   }
 
   fillEmployeeInfo() {
@@ -19,15 +29,15 @@ class addEmployeeActions {
   }
 
   typesFirstName(firstName: string) {
-    cy.get(".orangehrm-firstname").type(firstName);
+    cy.get(this.LOCATORS.firstName).type(firstName);
   }
 
   typesMiddleName(middleName: string) {
-    cy.get(".orangehrm-middlename").type(middleName);
+    cy.get(this.LOCATORS.middleName).type(middleName);
   }
 
   typesLastName(lastName: string) {
-    cy.get(".orangehrm-lastname").type(lastName);
+    cy.get(this.LOCATORS.lastName).type(lastName);
   }
 
   typesEmployeeId(id: string) {
@@ -35,7 +45,7 @@ class addEmployeeActions {
   }
 
   clickOnCreateLoginDetailsButton() {
-    cy.get(".oxd-switch-input").click();
+    cy.get(this.LOCATORS.loginCheckbox).click();
   }
 
   typesUsername(username: string) {
@@ -65,7 +75,7 @@ class addEmployeeActions {
   }
 
   clicksOnSaveButton() {
-    cy.get(".oxd-button").last().click();
+    cy.get(this.LOCATORS.saveButton).last().click();
   }
 }
 export default addEmployeeActions;
