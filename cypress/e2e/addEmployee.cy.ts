@@ -17,8 +17,6 @@ describe('login Functionality', () => {
         addEmployeeAction.chooseAddEmployeeOption()
         addEmployeeAction.fillEmployeeInfo()
         addEmployeeAction.clicksOnSaveButton()
-
-
     });
 
 });
