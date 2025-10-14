@@ -1,4 +1,4 @@
-import addEmployeeActions from "../../POM/Actions.cy";
+import addEmployeeActions from "../../POM/actions";
 
 const addEmployeeAction = new addEmployeeActions();
 
