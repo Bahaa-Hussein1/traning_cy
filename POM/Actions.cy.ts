@@ -17,15 +17,15 @@ class addEmployeeActions {
     cy.get(this.LOCATORS.topbarNavTab).eq(2).click();
   }
 
-  fillEmployeeInfo() {
-    this.typesFirstName("BAHAA");
-    this.typesMiddleName("HAITHAM");
-    this.typesLastName("HUSSEIN");
-    this.typesEmployeeId("122202558");
+  fillEmployeeInfo(employeeInfo) {
+    this.typesFirstName(employeeInfo.firstName);
+    this.typesMiddleName(employeeInfo.middleName);
+    this.typesLastName(employeeInfo.lastName);
+    this.typesEmployeeId(employeeInfo.employeeId);
     this.clickOnCreateLoginDetailsButton();
-    this.typesUsername("bhahuss12");
-    this.typesPassword("bha@123OO");
-    this.typesConfirmPassword("bha@123OO");
+    this.typesUsername(employeeInfo.username);
+    this.typesPassword(employeeInfo.password);
+    this.typesConfirmPassword(employeeInfo.password);
   }
 
   typesFirstName(firstName: string) {
