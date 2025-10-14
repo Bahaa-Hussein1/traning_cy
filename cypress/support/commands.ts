@@ -36,18 +36,18 @@
 //   }
 // }
 
-    
-    Cypress.Commands.add('loginToOrangeHRM',()=>{
-     cy.visit("https://opensource-demo.orangehrmlive.com")
-        cy.wait(1000)
-        cy.fixture("dataLoginToOrangeHRM").then((user)=>{
-          cy.get("[name=username]").type(user.email)
-         cy.wait(1000)
-        cy.get("[type=password]").type(user.password)
-})
-        
-        cy.get(".oxd-button").click()
-})
+Cypress.Commands.add("loginToOrangeHRM", () => {
+  cy.visit("https://opensource-demo.orangehrmlive.com");
+  cy.wait(1000);
+  cy.fixture("dataLoginToOrangeHRM").then((user) => {
+    cy.get("[name=username]").type(user.email);
+    cy.wait(1000);
+    cy.get("[type=password]").type(user.password);
+  });
+  
+  cy.get(".oxd-button").click();
+});
+
 declare global {
   namespace Cypress {
     interface Chainable {
@@ -57,11 +57,3 @@ declare global {
 }
 
 export {};
-
-
-
-
-
-
-
-
