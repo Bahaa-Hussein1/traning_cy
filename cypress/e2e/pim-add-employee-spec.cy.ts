@@ -6,7 +6,7 @@ describe("login Functionality", () => {
   let employeeMockData, employeeInfo;
 
   before(() => {
-    cy.fixture("employee-page-mock").then((addEmployeeData) => {
+    cy.fixture("employee-info-mock").then((addEmployeeData) => {
       employeeMockData = addEmployeeData;
     });
   });
