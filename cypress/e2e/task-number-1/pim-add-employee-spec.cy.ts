@@ -1,4 +1,5 @@
-import addEmployeeActions from "../../POM/actions";
+
+import addEmployeeActions from "../../../POM/actions";
 
 const addEmployeeAction = new addEmployeeActions();
 
