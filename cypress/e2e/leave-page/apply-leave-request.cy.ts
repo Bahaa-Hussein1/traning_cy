@@ -1,4 +1,8 @@
-import { PIMPageHelper } from "../../support/helpers/pim-page-helper";
+import APIsHelper from "../../support/helpers/apis-helper";
+import PIMPageHelper from "../../support/helpers/pim-page-helper";
+import { IEmployeeInfo } from "../../support/types/employee";
+
+const PIMHelper = new PIMPageHelper();
 
 describe("Leave page test cases", () => {
   let employeeInfo, employeeMockData;
@@ -17,12 +21,12 @@ describe("Leave page test cases", () => {
     employeeIds = [];
     cy.loginToOrangeHRM();
 
-    PIMPageHelper.createEmployeeViaAPI(employeeInfo).then((response) => {
+    PIMHelper.createEmployee(employeeInfo).then((response) => {
       const empNumber = response.body.data.empNumber.toString();
       employeeIds.push(Number(empNumber));
       createdEmployeesMap[empNumber] = response.body.data;
 
-      PIMPageHelper.createUserViaAPI(employeeInfo, empNumber).then(
+      PIMHelper.createUserViaAPI(employeeInfo, empNumber).then(
         ({ credentials }) => {
           credentialsList.push({
             username: credentials.username,
@@ -31,5 +35,12 @@ describe("Leave page test cases", () => {
         }
       );
     });
+  });
+
+  it("User apply for a leave and admin approve it", () => {
+    cy.logout();
+    APIsHelper.interceptPostFeeds("getBuzzFeed");
+    cy.loginToOrangeHRM(credentialsList[0].username, credentialsList[0].password);
+    cy.wait("@getBuzzFeed");
   });
 });

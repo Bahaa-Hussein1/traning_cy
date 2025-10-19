@@ -36,7 +36,7 @@
 //   }
 // }
 
-Cypress.Commands.add("loginToOrangeHRM", () => {
+Cypress.Commands.add("loginToOrangeHRM", (username = "admin", password = "admin123") => {
   cy.visit("https://opensource-demo.orangehrmlive.com");
   cy.wait(1000);
   cy.fixture("dataLoginToOrangeHRM").then((user) => {
@@ -44,14 +44,20 @@ Cypress.Commands.add("loginToOrangeHRM", () => {
     cy.wait(1000);
     cy.get("[type=password]").type(user.password);
   });
-  
+
   cy.get(".oxd-button").click();
+});
+
+Cypress.Commands.add("logout", () => {
+  cy.get(`.oxd-userdropdown-name`).click();
+  cy.get(`.oxd-dropdown-menu`).contains(`Logout`).click();
 });
 
 declare global {
   namespace Cypress {
     interface Chainable {
-      loginToOrangeHRM(): Chainable<void>;
+      loginToOrangeHRM(username?: string, password?: string): Chainable<void>;
+      logout(): Chainable<void>;
     }
   }
 }
