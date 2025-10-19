@@ -3,6 +3,7 @@ import PIMPageHelper from "../../support/helpers/pim-page-helper";
 import { IEmployeeInfo } from "../../support/types/employee";
 
 const PIMHelper = new PIMPageHelper();
+const leavePage = new LeavePage();
 
 describe("Leave page test cases", () => {
   let employeeInfo, employeeMockData;
@@ -40,7 +41,12 @@ describe("Leave page test cases", () => {
   it("User apply for a leave and admin approve it", () => {
     cy.logout();
     APIsHelper.interceptPostFeeds("getBuzzFeed");
-    cy.loginToOrangeHRM(credentialsList[0].username, credentialsList[0].password);
+    cy.loginToOrangeHRM(
+      credentialsList[0].username,
+      credentialsList[0].password
+    );
     cy.wait("@getBuzzFeed");
+
+    leavePage.goToLeavePage();
   });
 });

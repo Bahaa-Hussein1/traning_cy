@@ -25,7 +25,7 @@ class PIMPageHelper {
    * @param {number} empNumber
    * @returns
    */
-  createUserViaAPI(employeeData :IEmployeeInfo, empNumber: number) {
+  createUserViaAPI(employeeData: IEmployeeInfo, empNumber: number) {
     return cy
       .request("POST", `/web/index.php/api/v2/admin/users`, {
         username: employeeData.userName,
@@ -35,7 +35,13 @@ class PIMPageHelper {
         empNumber,
       })
       .then((response) => {
-        return response;
+        return {
+          response,
+          credentials: {
+            username: employeeData.userName,
+            password: employeeData.password,
+          },
+        };
       });
   }
 }
