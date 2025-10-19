@@ -1,0 +1,2 @@
+class PIMPageHelper {}
+export { PIMPageHelper };
