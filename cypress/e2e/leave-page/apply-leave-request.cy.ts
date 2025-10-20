@@ -1,3 +1,4 @@
+import { LeavePage } from "../../../POM/leave-page";
 import APIsHelper from "../../support/helpers/apis-helper";
 import PIMPageHelper from "../../support/helpers/pim-page-helper";
 import { IEmployeeInfo } from "../../support/types/employee";
@@ -48,5 +49,13 @@ describe("Leave page test cases", () => {
     cy.wait("@getBuzzFeed");
 
     leavePage.goToLeavePage();
+    leavePage.clickAddEntitlements();
+    leavePage.typeEmployeeHint(employeeInfo.firstName);
+
+    // leavePage.typeEntitlementDuration();
+    // leavePage.clickSave();
+
+    // cy.logout();
+    // cy.loginToOrangeHRM();
   });
 });
