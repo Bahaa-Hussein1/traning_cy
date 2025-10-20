@@ -37,10 +37,6 @@ class PIMPageHelper {
       .then((response) => {
         return {
           response,
-          credentials: {
-            username: employeeData.userName,
-            password: employeeData.password,
-          },
         };
       });
   }

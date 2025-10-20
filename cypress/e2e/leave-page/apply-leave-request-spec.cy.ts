@@ -9,11 +9,10 @@ const leavePage = new LeavePage();
 describe("Leave page test cases", () => {
   let employeeInfo, employeeMockData;
   let employeeIds: number[] = [];
-  let credentialsList: { username: string; password: string }[] = [];
   let createdEmployeesMap: Record<string, IEmployeeInfo> = {};
 
   before(() => {
-    cy.fixture("employee-page-mock").then((addEmployeeData) => {
+    cy.fixture("employee-info-mock").then((addEmployeeData) => {
       employeeMockData = addEmployeeData;
       employeeInfo = { ...employeeMockData };
     });
@@ -28,14 +27,7 @@ describe("Leave page test cases", () => {
       employeeIds.push(Number(empNumber));
       createdEmployeesMap[empNumber] = response.body.data;
 
-      PIMHelper.createUserViaAPI(employeeInfo, empNumber).then(
-        ({ credentials }) => {
-          credentialsList.push({
-            username: credentials.username,
-            password: credentials.password,
-          });
-        }
-      );
+      PIMHelper.createUserViaAPI(employeeInfo, empNumber);
     });
   });
 
@@ -43,8 +35,8 @@ describe("Leave page test cases", () => {
     cy.logout();
     APIsHelper.interceptPostFeeds("getBuzzFeed");
     cy.loginToOrangeHRM(
-      credentialsList[0].username,
-      credentialsList[0].password
+      employeeInfo.username,
+      employeeInfo.password
     );
     cy.wait("@getBuzzFeed");
 
