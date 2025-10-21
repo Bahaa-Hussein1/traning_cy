@@ -1,28 +1,101 @@
+enum LABELS {
+  EMPLOYEE_NAME = "Employee Name",
+  LEAVE_TYPE = "Leave Type",
+  ENTITLEMENT = "Entitlement"
+}
+
+enum BUTTONS {
+  SAVE = "Save",
+  CONFIRM = "Confirm",
+  APPLY = "Apply",
+  SEARCH = "Search",
+  APPROVE = "Approve"
+}
+
 class LeavePage {
+
+  private SELECTORS = {
+    leaveMenuItem: 'span.oxd-main-menu-item--name',
+    topbarNav: '.oxd-topbar-body-nav',
+    topbarTabLink: '.oxd-topbar-body-nav-tab-link',
+    autoCompleteDropdown: '.oxd-autocomplete-dropdown',
+    inputGroup: '.oxd-input-group',
+    selectText: '.oxd-select-text',
+    dropdown: '.oxd-select-dropdown',
+    submitBtn: `button[type='submit']`,
+    seconderyBtn: 'button.oxd-button--secondary',
+    datePlaceholder: `input[placeholder='yyyy-dd-mm']`,
+    closeIcon: '.--close',
+    succsessBtn: 'button.oxd-button--label-success'
+  }
+
   goToLeavePage() {
-    cy.get(`span.oxd-main-menu-item--name`).contains("Leave").click();
+    cy.get(this.SELECTORS.leaveMenuItem).contains("Leave").click();
   }
 
   clickAddEntitlements() {
-    cy.get(".oxd-topbar-body-nav").contains("Entitlements").click();
-    cy.get("oxd-topbar-body-nav-tab-link").contains("Add Entitlements");
+    cy.get(this.SELECTORS.topbarNav).contains("Entitlements").click();
+    cy.get(this.SELECTORS.topbarTabLink)
+      .contains("Add Entitlements")
+      .click();
   }
 
   typeEmployeeHint(firstName: string) {
-    cy.contains("Employee Name")
+    cy.contains(LABELS.EMPLOYEE_NAME)
       .parent()
       .next()
       .find("input")
       .clear()
       .type(firstName);
+    cy.get(this.SELECTORS.autoCompleteDropdown).contains(firstName).click();
+  }
+
+  selectLeaveType() {
+    cy.contains(LABELS.LEAVE_TYPE)
+      .parents(this.SELECTORS.inputGroup)
+      .find(this.SELECTORS.selectText)
+      .click();
+    cy.get(this.SELECTORS.dropdown).contains("CAN - FMLA").click();
   }
 
   typeEntitlementDuration() {
-    cy.contains("Entitlement").parent().next().find("input").clear().type("22");
+    cy.contains("label", LABELS.ENTITLEMENT)
+      .closest(this.SELECTORS.inputGroup)
+      .find("input")
+      .clear()
+      .type("22");
   }
 
   clickSave(index: number = 0) {
-    cy.get(`button[type='submit']`).eq(index).click().contains("Save");
+    cy.get(this.SELECTORS.submitBtn).eq(index).contains(BUTTONS.SAVE).click();
+  }
+
+  clickConfirm(index: number = 0) {
+    cy.contains(this.SELECTORS.seconderyBtn, BUTTONS.CONFIRM)
+      .should("be.visible")
+      .click();
+  }
+
+  clickApply() {
+    cy.get(this.SELECTORS.topbarNav).contains(BUTTONS.APPLY).click();
+  }
+
+  selectFromDate() {
+    cy.get(this.SELECTORS.datePlaceholder).eq(0).should('be.visible').clear().type('2025-11-12')
+    cy.get(this.SELECTORS.closeIcon).should('be.visible').click()
+  }
+
+  clickApplyForm() {
+    cy.get(this.SELECTORS.submitBtn).eq(0).contains(BUTTONS.APPLY).click();
+  }
+
+  clickSearch() {
+    cy.get(this.SELECTORS.submitBtn).eq(0).contains(BUTTONS.SEARCH).click();
+  }
+
+  approveLeaveRequest() {
+    cy.contains(this.SELECTORS.succsessBtn, BUTTONS.APPROVE).click();
   }
 }
-export {LeavePage}
+
+export { LeavePage };

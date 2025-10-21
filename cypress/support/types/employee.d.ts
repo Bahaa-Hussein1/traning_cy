@@ -4,7 +4,7 @@ export interface IEmployeeInfo {
   lastName: string;
   employeeId: string;
   empNumber: number;
-  userName: string;
+  username: string;
   password: string;
   status: true;
 }

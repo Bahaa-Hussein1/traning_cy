@@ -28,7 +28,7 @@ class PIMPageHelper {
   createUserViaAPI(employeeData: IEmployeeInfo, empNumber: number) {
     return cy
       .request("POST", `/web/index.php/api/v2/admin/users`, {
-        username: employeeData.userName,
+        username: employeeData.username,
         password: employeeData.password,
         status: true,
         userRoleId: 2,

@@ -32,22 +32,27 @@ describe("Leave page test cases", () => {
   });
 
   it("User apply for a leave and admin approve it", () => {
-    cy.logout();
-    APIsHelper.interceptPostFeeds("getBuzzFeed");
-    cy.loginToOrangeHRM(
-      employeeInfo.username,
-      employeeInfo.password
-    );
-    cy.wait("@getBuzzFeed");
-
     leavePage.goToLeavePage();
     leavePage.clickAddEntitlements();
     leavePage.typeEmployeeHint(employeeInfo.firstName);
+    leavePage.selectLeaveType();
+    leavePage.typeEntitlementDuration();
+    leavePage.clickSave();
+    leavePage.clickConfirm();
 
-    // leavePage.typeEntitlementDuration();
-    // leavePage.clickSave();
+    cy.logout();
+    cy.loginToOrangeHRM(employeeInfo.username, employeeInfo.password);
+    leavePage.goToLeavePage();
+    leavePage.clickApply();
+    leavePage.selectLeaveType();
+    leavePage.selectFromDate()
+    leavePage.clickApplyForm()
 
-    // cy.logout();
-    // cy.loginToOrangeHRM();
+    cy.logout();
+    cy.loginToOrangeHRM();
+    leavePage.goToLeavePage();
+    leavePage.typeEmployeeHint(employeeInfo.firstName);
+    leavePage.clickSearch()
+    leavePage.approveLeaveRequest();
   });
 });
