@@ -40,5 +40,19 @@ class PIMPageHelper {
         };
       });
   }
+
+  deleteUsers(empNumbers: number[]) {
+    return cy
+      .request({
+        method: "DELETE",
+        url: `/web/index.php/api/v2/pim/employees`,
+        body: { ids: empNumbers },
+        headers: { "Content-Type": "application/json" },
+      })
+      .then((response) => {
+        expect(response.status).to.eq(200);
+        return response;
+      });
+  }
 }
 export default PIMPageHelper;

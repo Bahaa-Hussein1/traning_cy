@@ -58,4 +58,10 @@ describe("Leave page test cases", () => {
     leavePage.clickSearch()
     leavePage.approveLeaveRequest();
   });
+
+  afterEach(() => {
+    cy.logout()
+    cy.loginToOrangeHRM()
+    PIMHelper.deleteUsers(employeeIds)
+  })
 });
