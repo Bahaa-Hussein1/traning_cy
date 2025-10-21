@@ -12,6 +12,11 @@ enum BUTTONS {
   APPROVE = "Approve"
 }
 
+enum ENTITLEMENTS_TABS {
+  ENTITLEMENTS = "Entitlements",
+  ADD_ENTITLEMENTS = "Add Entitlements"
+}
+
 class LeavePage {
 
   private SELECTORS = {
@@ -34,9 +39,9 @@ class LeavePage {
   }
 
   clickAddEntitlements() {
-    cy.get(this.SELECTORS.topbarNav).contains("Entitlements").click();
+    cy.get(this.SELECTORS.topbarNav).contains(ENTITLEMENTS_TABS.ENTITLEMENTS).click();
     cy.get(this.SELECTORS.topbarTabLink)
-      .contains("Add Entitlements")
+      .contains(ENTITLEMENTS_TABS.ADD_ENTITLEMENTS)
       .click();
   }
 
@@ -50,20 +55,20 @@ class LeavePage {
     cy.get(this.SELECTORS.autoCompleteDropdown).contains(firstName).click();
   }
 
-  selectLeaveType() {
+  selectLeaveType(leaveType: string) {
     cy.contains(LABELS.LEAVE_TYPE)
       .parents(this.SELECTORS.inputGroup)
       .find(this.SELECTORS.selectText)
       .click();
-    cy.get(this.SELECTORS.dropdown).contains("CAN - FMLA").click();
+    cy.get(this.SELECTORS.dropdown).contains(leaveType).click();
   }
 
-  typeEntitlementDuration() {
+  typeEntitlementDuration(duration: string) {
     cy.contains("label", LABELS.ENTITLEMENT)
       .closest(this.SELECTORS.inputGroup)
       .find("input")
       .clear()
-      .type("22");
+      .type(duration);
   }
 
   clickSave(index: number = 0) {
@@ -80,8 +85,8 @@ class LeavePage {
     cy.get(this.SELECTORS.topbarNav).contains(BUTTONS.APPLY).click();
   }
 
-  selectFromDate() {
-    cy.get(this.SELECTORS.datePlaceholder).eq(0).should('be.visible').clear().type('2025-11-12')
+  selectFromDate(date: string) {
+    cy.get(this.SELECTORS.datePlaceholder).eq(0).should('be.visible').clear().type(date)
     cy.get(this.SELECTORS.closeIcon).should('be.visible').click()
   }
 

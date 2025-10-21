@@ -7,7 +7,7 @@ const PIMHelper = new PIMPageHelper();
 const leavePage = new LeavePage();
 
 describe("Leave page test cases", () => {
-  let employeeInfo, employeeMockData;
+  let employeeInfo: IEmployeeInfo, employeeMockData: IEmployeeInfo, leavePageInfo;
   let employeeIds: number[] = [];
   let createdEmployeesMap: Record<string, IEmployeeInfo> = {};
 
@@ -15,6 +15,9 @@ describe("Leave page test cases", () => {
     cy.fixture("employee-info-mock").then((addEmployeeData) => {
       employeeMockData = addEmployeeData;
       employeeInfo = { ...employeeMockData };
+    });
+    cy.fixture("leave-request-mock").then((leaveRequestData) => {
+      leavePageInfo = leaveRequestData
     });
   });
 
@@ -35,8 +38,8 @@ describe("Leave page test cases", () => {
     leavePage.goToLeavePage();
     leavePage.clickAddEntitlements();
     leavePage.typeEmployeeHint(employeeInfo.firstName);
-    leavePage.selectLeaveType();
-    leavePage.typeEntitlementDuration();
+    leavePage.selectLeaveType(leavePageInfo.leaveType);
+    leavePage.typeEntitlementDuration(leavePageInfo.leaveEntitlementDuration);
     leavePage.clickSave();
     leavePage.clickConfirm();
 
@@ -44,8 +47,8 @@ describe("Leave page test cases", () => {
     cy.loginToOrangeHRM(employeeInfo.username, employeeInfo.password);
     leavePage.goToLeavePage();
     leavePage.clickApply();
-    leavePage.selectLeaveType();
-    leavePage.selectFromDate()
+    leavePage.selectLeaveType(leavePageInfo.leaveType);
+    leavePage.selectFromDate(leavePageInfo.leaveFromDate);
     leavePage.clickApplyForm()
 
     cy.logout();
